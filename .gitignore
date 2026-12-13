@@ -1,0 +1,6 @@
+# foto originali e lavori NON vanno online
+/foto/
+*.jpeg
+qr_matrice.txt
+qr_negozio.png
+qr_negozio.svg

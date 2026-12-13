@@ -1,9 +1,463 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<!-- DOVE PORTA IL QR: per cambiarlo basta cambiare l'indirizzo qui sotto (3 posti) -->
-<meta http-equiv="refresh" content="0; url=https://www.ebay.it/itm/407286853355">
-<title>Negozio</title>
-<script>location.replace("https://www.ebay.it/itm/407286853355");</script></head>
-<body style="font-family:sans-serif;text-align:center;padding:3em">
-<a href="https://www.ebay.it/itm/407286853355">Vai al negozio</a></body></html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A caccia di errori 3D · Oggetti unici stampati in 3D</title>
+<meta name="description" content="Palline di Natale con il nome, casette portachiavi con la vostra caricatura, quadretti nascita e oggetti per la casa. Stampati in 3D e rifiniti a mano, si comprano su eBay.">
+<meta property="og:title" content="A caccia di errori 3D">
+<meta property="og:description" content="Oggetti unici stampati in 3D e rifiniti a mano.">
+<meta property="og:image" content="https://negozio.acacciadierrori.it/img/v-sfera-luce.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0e0c0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%230e0c0b'/%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23c9a463' stroke-width='1.5'/%3E%3Ctext x='16' y='21' font-family='Georgia' font-size='13' fill='%23e3c98f' text-anchor='middle'%3E3D%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/v-sfera-luce.jpg">
+<style>
+/* ===== Colori e misure: cambiarli qui cambia tutto il sito ===== */
+:root{
+  --notte:#0e0c0b; --vetrina:#161311; --pietra:#1e1a17; --linea:rgba(235,215,185,.12);
+  --avorio:#f1e9dd; --sabbia:#a89c8d; --oro:#c9a463; --oro-chiaro:#e6cd96; --brace:#e0873a;
+  --bordo:max(20px,5vw); --max:1280px;
+  --serif:"Cormorant Garamond", Georgia, serif; --sans:"Manrope", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--notte)}
+body{background:var(--notte);color:var(--avorio);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(100% - 2*var(--bordo), var(--max));margin-inline:auto}
+.salta{position:absolute;left:-999px;top:8px;background:var(--oro);color:var(--notte);padding:10px 16px;z-index:99}
+.salta:focus{left:12px}
+:focus-visible{outline:2px solid var(--oro-chiaro);outline-offset:4px}
+
+/* ===== Pulsanti ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.7em;min-height:52px;padding:0 30px;
+  font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid var(--oro);cursor:pointer;
+  transition:transform .2s ease, background .25s ease, color .25s ease, box-shadow .25s ease}
+.btn:hover{transform:translateY(-2px)} .btn:active{transform:translateY(0) scale(.98)}
+.btn-oro{background:linear-gradient(135deg,var(--oro-chiaro),var(--oro));color:#1a140c;box-shadow:0 10px 30px -12px rgba(201,164,99,.55)}
+.btn-oro:hover{box-shadow:0 16px 40px -12px rgba(230,205,150,.7)}
+.btn-linea{color:var(--oro-chiaro);background:transparent}
+.btn-linea:hover{background:rgba(201,164,99,.1)}
+.btn svg{width:16px;height:16px;flex:none;transition:transform .25s}
+.btn:hover svg{transform:translateX(3px)}
+
+/* ===== Testata ===== */
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s, border-color .3s;border-bottom:1px solid transparent}
+header.giu{background:rgba(14,12,11,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--linea)}
+.barra{display:flex;align-items:center;justify-content:space-between;height:76px}
+.marchio{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marchio .tondo{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--oro);border-radius:50%;font:500 15px/1 var(--serif);color:var(--oro-chiaro)}
+.marchio b{font:600 21px/1 var(--serif);letter-spacing:.01em}
+.marchio small{display:block;font:500 10px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--sabbia);margin-top:5px}
+nav ul{display:flex;gap:36px;list-style:none;padding:0}
+nav a{position:relative;text-decoration:none;font:500 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--sabbia);padding:14px 0;transition:color .2s}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:var(--oro);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav a:hover{color:var(--avorio)} nav a:hover::after{transform:scaleX(1)}
+
+/* ===== Prima schermata ===== */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(20px,4vw,60px);padding-top:76px}
+.occhiello{display:flex;align-items:center;gap:14px;font:500 12px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--oro);margin-bottom:28px}
+.occhiello::before{content:"";width:40px;height:1px;background:var(--oro)}
+h1{font:500 clamp(48px,6.4vw,104px)/.98 var(--serif);letter-spacing:-.01em;margin-bottom:28px}
+h1 em{font-style:italic;color:var(--oro-chiaro)}
+.hero .sotto{font-size:clamp(16px,1.3vw,18px);color:var(--sabbia);max-width:30em;margin-bottom:40px}
+.azioni{display:flex;flex-wrap:wrap;gap:14px}
+.hero-foto{position:relative;align-self:stretch;display:flex;align-items:center;justify-content:center}
+.hero-foto::before{content:"";position:absolute;width:62%;aspect-ratio:1;left:50%;top:44%;translate:-50% -50%;border-radius:50%;
+  background:radial-gradient(circle, rgba(224,135,58,.34), rgba(224,135,58,0) 65%);filter:blur(20px);animation:respira 5s ease-in-out infinite}
+@keyframes respira{0%,100%{opacity:.75;scale:1}50%{opacity:1;scale:1.06}}
+.hero-foto{flex-direction:column;gap:18px}
+.palco{position:relative;width:100%;max-width:620px;aspect-ratio:4/5;max-height:76svh}
+.palco img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(1.02);
+  transition:opacity 1.1s ease, transform 4.5s ease;
+  -webkit-mask-image:radial-gradient(closest-side,#000 64%,transparent 100%);mask-image:radial-gradient(closest-side,#000 64%,transparent 100%)}
+.palco img.attiva{opacity:1;transform:none}
+.didascalia{position:relative;display:flex;align-items:center;gap:16px;font:500 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--sabbia)}
+.didascalia a{color:var(--avorio);text-decoration:none;min-height:44px;display:flex;align-items:center;border-bottom:1px solid transparent;transition:color .2s,border-color .2s;text-align:center}
+.didascalia a:hover{color:var(--oro-chiaro);border-color:var(--oro)}
+#h-conta{color:var(--oro);min-width:4.5em;text-align:center}
+.freccia-h{width:44px;height:44px;border-radius:50%;border:1px solid rgba(230,205,150,.4);background:transparent;color:var(--oro-chiaro);display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .2s}
+.freccia-h svg{width:18px;height:18px}
+.freccia-h:hover{background:rgba(201,164,99,.15);transform:translateY(-1px)} .freccia-h:active{transform:scale(.94)}
+.barretta{width:120px;height:1px;background:var(--linea);overflow:hidden}
+.barretta i{display:block;height:100%;width:100%;background:var(--oro);transform-origin:left;transform:scaleX(0)}
+.barretta i.va{animation:tempo var(--durata,4.5s) linear forwards}
+@keyframes tempo{to{transform:scaleX(1)}}
+.scorri{position:absolute;left:50%;bottom:26px;translate:-50% 0;font:500 10px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--sabbia);display:flex;flex-direction:column;align-items:center;gap:12px;text-decoration:none}
+.scorri::after{content:"";width:1px;height:38px;background:linear-gradient(var(--oro),transparent);animation:goccia 2.4s ease-in-out infinite;transform-origin:top}
+@keyframes goccia{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+[data-entra]{animation:entra 1.1s cubic-bezier(.2,.7,.2,1) both}
+[data-entra="2"]{animation-delay:.15s}[data-entra="3"]{animation-delay:.3s}[data-entra="4"]{animation-delay:.45s}
+@keyframes entra{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero-foto[data-entra]{animation-name:appare;animation-duration:1.8s}
+@keyframes appare{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+
+/* ===== Nastro che scorre ===== */
+.nastro{border-block:1px solid var(--linea);overflow:hidden;padding:22px 0;background:var(--notte)}
+.nastro div{display:flex;gap:56px;width:max-content;animation:scorre 38s linear infinite}
+.nastro span{font:italic 500 clamp(22px,2.4vw,32px)/1 var(--serif);color:var(--sabbia);white-space:nowrap;display:flex;align-items:center;gap:56px}
+.nastro span::after{content:"✦";font-style:normal;font-size:.6em;color:var(--oro)}
+@keyframes scorre{to{transform:translateX(-50%)}}
+
+/* ===== Sezioni ===== */
+.sez{padding-block:clamp(88px,11vw,150px)}
+.titolo{display:grid;grid-template-columns:1fr auto;align-items:end;gap:28px;margin-bottom:48px}
+.titolo .occhiello{margin-bottom:18px}
+h2{font:500 clamp(40px,4.8vw,72px)/1 var(--serif);letter-spacing:-.005em}
+h2 em{font-style:italic;color:var(--oro-chiaro)}
+.titolo p{color:var(--sabbia);max-width:26em}
+
+/* filtri */
+.filtri{display:flex;gap:6px 30px;flex-wrap:wrap;margin-bottom:40px;border-bottom:1px solid var(--linea)}
+.filtri button{position:relative;min-height:48px;padding:0 0 4px;background:none;border:0;font:500 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--sabbia);cursor:pointer;transition:color .2s}
+.filtri button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--oro);transform:scaleX(0);transition:transform .3s}
+.filtri button:hover{color:var(--avorio)}
+.filtri button[aria-pressed="true"]{color:var(--oro-chiaro)} .filtri button[aria-pressed="true"]::after{transform:scaleX(1)}
+.filtri sup{font-size:10px;margin-left:4px;color:var(--oro)}
+
+/* schede prodotto */
+.griglia{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.2vw,32px)}
+.scheda{position:relative;display:flex;flex-direction:column;background:var(--notte);border:1px solid var(--linea);transition:border-color .35s, transform .35s}
+.scheda:hover{border-color:rgba(201,164,99,.45);transform:translateY(-2px)}
+.scheda[hidden]{display:none}
+.idea{justify-content:center;align-items:flex-start;padding:clamp(28px,3vw,44px);background:radial-gradient(120% 80% at 50% 0%,rgba(201,164,99,.14),transparent 60%),var(--notte);border-color:rgba(201,164,99,.35)}
+.idea .occhiello{margin-bottom:22px}
+.scheda.idea h3{font:500 clamp(34px,3vw,46px)/1.02 var(--serif);margin-bottom:16px}
+.idea h3 em{color:var(--oro-chiaro)}
+.scheda.idea p{flex:0;color:var(--sabbia);margin-bottom:30px;max-width:22em}
+.scheda .foto{position:relative;aspect-ratio:4/5;overflow:hidden}
+/* sfoglia-foto: si scorre col dito o con le frecce */
+.binario{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.binario::-webkit-scrollbar{display:none}
+.binario img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;scroll-snap-stop:always;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.scheda:hover .binario img{transform:scale(1.03)}
+.freccia{position:absolute;top:50%;translate:0 -50%;z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid rgba(230,205,150,.5);
+  background:rgba(14,12,11,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--oro-chiaro);display:grid;place-items:center;cursor:pointer;
+  opacity:0;transition:opacity .3s, background .2s, transform .2s}
+.freccia svg{width:18px;height:18px}
+.freccia.prec{left:14px} .freccia.succ{right:14px}
+.scheda:hover .freccia, .freccia:focus-visible{opacity:1}
+.freccia:hover{background:rgba(201,164,99,.25)} .freccia:active{transform:scale(.94)}
+.freccia:disabled{opacity:0!important;pointer-events:none}
+.puntini{position:absolute;left:0;right:0;bottom:6px;z-index:3;display:flex;justify-content:center}
+.puntini button{width:26px;height:30px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.puntini button::before{content:"";width:7px;height:7px;border-radius:4px;background:rgba(241,233,221,.4);transition:width .3s, background .3s}
+.puntini button[aria-current="true"]::before{width:22px;background:var(--oro-chiaro)}
+.conta{position:absolute;top:16px;right:16px;z-index:2;font:600 11px/1 var(--sans);letter-spacing:.12em;color:var(--avorio);background:rgba(14,12,11,.6);backdrop-filter:blur(6px);padding:8px 10px;border:1px solid var(--linea)}
+@media (hover:none){.freccia{display:none}}
+.etichetta{position:absolute;top:16px;left:16px;z-index:2;font:600 10px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--oro-chiaro);border:1px solid rgba(201,164,99,.5);padding:8px 11px;background:rgba(14,12,11,.6);backdrop-filter:blur(6px)}
+.scheda .corpo{display:flex;flex-direction:column;flex:1;padding:26px 26px 28px;border-top:1px solid var(--linea)}
+.scheda h3{font:500 28px/1.08 var(--serif);margin-bottom:10px}
+.scheda p{font-size:15px;color:var(--sabbia);margin-bottom:24px;flex:1}
+.compra{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;min-height:44px;font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--oro-chiaro);text-decoration:none;position:relative}
+.compra::after{content:"";position:absolute;left:0;right:26px;bottom:8px;height:1px;background:currentColor;transform:scaleX(.35);transform-origin:left;transition:transform .35s}
+.compra:hover::after{transform:scaleX(1)}
+.compra svg{width:16px;height:16px;transition:transform .3s}
+.compra:hover svg{transform:translate(3px,-3px)}
+
+/* WhatsApp */
+.azioni-scheda{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+.btn-wa{background:#25D366;border-color:#25D366;color:#06301a;letter-spacing:.1em}
+.btn-wa:hover{background:#2ee673;box-shadow:0 12px 30px -12px rgba(37,211,102,.6)}
+.btn-wa svg,.compra.wa svg{width:18px;height:18px;fill:currentColor;stroke:none}
+.btn-wa:hover svg{transform:none}
+.compra.wa{color:#5fe08f}
+.scheda .btn-wa{align-self:flex-start;min-height:46px;padding:0 20px;font-size:12px}
+.wa-fisso{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:40;width:60px;height:60px;border-radius:50%;
+  background:#25D366;display:grid;place-items:center;box-shadow:0 14px 34px -10px rgba(0,0,0,.7);transition:transform .2s, box-shadow .2s}
+.wa-fisso svg{width:31px;height:31px;fill:#fff}
+.wa-fisso:hover{transform:translateY(-3px) scale(1.04)} .wa-fisso:active{transform:scale(.96)}
+.wa-fisso::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:onda 2.6s ease-out 3}
+@keyframes onda{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(1.6)}}
+.chiusura .azioni{justify-content:center}
+
+/* storia Natale */
+.storia{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,100px);align-items:center}
+.storia .foto{position:relative;aspect-ratio:4/5;overflow:hidden}
+.storia .foto img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.storia .foto:hover img{transform:scale(1.03)}
+.storia .foto::after{content:"";position:absolute;inset:14px;border:1px solid rgba(230,205,150,.35);pointer-events:none}
+.storia p{color:var(--sabbia);font-size:17px;margin:24px 0 36px;max-width:30em}
+.mini{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:40px}
+.mini img{aspect-ratio:4/5;object-fit:cover;width:100%;height:auto;border:1px solid var(--linea)}
+
+/* su misura */
+.misura{background:var(--vetrina);border-block:1px solid var(--linea)}
+.trittico{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.2vw,32px);margin-bottom:64px}
+.trittico figure{position:relative;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--linea)}
+.trittico img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.trittico figure:hover img{transform:scale(1.03)}
+.passi{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,64px);counter-reset:p}
+.passo{border-top:1px solid var(--linea);padding-top:28px}
+.passo::before{counter-increment:p;content:"0" counter(p);display:block;font:italic 500 44px/1 var(--serif);color:var(--oro);margin-bottom:18px}
+.passo h3{font:500 26px/1.15 var(--serif);margin-bottom:10px}
+.passo p{color:var(--sabbia);font-size:15px}
+
+/* chiusura */
+.chiusura{position:relative;text-align:center;overflow:hidden}
+.chiusura::before{content:"";position:absolute;width:min(900px,120vw);aspect-ratio:1;left:50%;top:50%;translate:-50% -50%;background:radial-gradient(circle,rgba(201,164,99,.14),transparent 62%);pointer-events:none}
+.chiusura .occhiello{justify-content:center}
+.chiusura .occhiello::after{content:"";width:40px;height:1px;background:var(--oro)}
+.chiusura h2{position:relative;font-size:clamp(48px,7vw,112px);max-width:11em;margin:0 auto 44px;line-height:.98}
+footer{border-top:1px solid var(--linea);padding-block:36px;font-size:13px;color:var(--sabbia)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{text-decoration:none;border-bottom:1px solid var(--linea);transition:border-color .2s,color .2s}
+footer a:hover{color:var(--oro-chiaro);border-color:var(--oro)}
+
+/* ===== Schermi piu' piccoli ===== */
+@media (max-width:1024px){.griglia{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){
+  nav{display:none}
+  .hero{grid-template-columns:1fr;gap:0;padding-top:76px;min-height:auto;padding-bottom:56px}
+  .hero-foto{order:-1;gap:10px}
+  .palco{max-height:50svh;max-width:min(100%,40svh)}
+  .didascalia{gap:10px;font-size:11px;letter-spacing:.1em}
+  .scorri{display:none}
+  .titolo{grid-template-columns:1fr}
+  .storia{grid-template-columns:1fr}
+  .trittico{grid-template-columns:repeat(3,1fr);gap:10px}
+  .passi{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .griglia{grid-template-columns:1fr}
+  .azioni .btn{width:100%}
+  .marchio small{display:none}
+  .scheda h3{font-size:30px}
+  .scheda .foto{aspect-ratio:1/1}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="salta" href="#collezione">Vai ai prodotti</a>
+
+<header id="testata">
+  <div class="wrap barra">
+    <a class="marchio" href="#" aria-label="A caccia di errori 3D, torna su"><span class="tondo">3D</span><span><b>A caccia di errori</b><small>Stampe 3D fatte a mano</small></span></a>
+    <nav aria-label="Menu"><ul>
+      <li><a href="#collezione">Collezione</a></li>
+      <li><a href="#natale">Natale</a></li>
+      <li><a href="#su-misura">Su misura</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main>
+  <!-- PRIMA SCHERMATA -->
+  <section class="wrap hero">
+    <div>
+      <span class="occhiello" data-entra>Collezione Natale 2026</span>
+      <h1 data-entra="2">Oggetti unici, <em>stampati in&nbsp;3D</em> e rifiniti a&nbsp;mano</h1>
+      <p class="sotto" data-entra="3">Palline con il nome, casette con la vostra caricatura, quadretti per la nascita. Ogni pezzo nasce su ordinazione, strato dopo strato. Si ordina con un messaggio su WhatsApp, oppure su eBay.</p>
+      <div class="azioni" data-entra="4">
+        <a class="btn btn-oro" href="#collezione">Scopri la collezione
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-linea" href="#su-misura">Crea il tuo regalo</a>
+      </div>
+    </div>
+    <figure class="hero-foto" data-entra="2" aria-roledescription="carosello" aria-label="Foto dei prodotti">
+      <div class="palco" id="palco">
+        <img class="attiva" src="img/v-sfera-luce.jpg" srcset="img/v-sfera-luce-600.jpg 600w, img/v-sfera-luce.jpg 1200w" sizes="(max-width:860px) 80vw, 46vw" alt="Sfera di Natale stampata in 3D, illuminata dall'interno" width="1200" height="1500" fetchpriority="high">
+      </div>
+      <figcaption class="didascalia">
+        <button class="freccia-h" type="button" id="h-prec" aria-label="Foto precedente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <a href="#collezione" id="h-nome">Sfera di Natale con trenino</a>
+        <span id="h-conta">1 / 1</span>
+        <button class="freccia-h" type="button" id="h-succ" aria-label="Foto successiva"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </figcaption>
+      <div class="barretta" aria-hidden="true"><i id="h-tempo"></i></div>
+    </figure>
+    <a class="scorri" href="#collezione">Scorri</a>
+  </section>
+
+  <div class="nastro" aria-hidden="true"><div>
+    <span>Stampato in 3D</span><span>Rifinito a mano</span><span>Con il nome che vuoi</span><span>Pezzi su ordinazione</span><span>Ordini su WhatsApp</span>
+    <span>Stampato in 3D</span><span>Rifinito a mano</span><span>Con il nome che vuoi</span><span>Pezzi su ordinazione</span><span>Ordini su WhatsApp</span>
+  </div></div>
+
+  <!-- COLLEZIONE -->
+  <section class="sez" id="collezione">
+    <div class="wrap">
+      <div class="titolo">
+        <div><span class="occhiello">La collezione</span><h2>Scegli il tuo <em>pezzo</em></h2></div>
+        <p>Pezzi stampati su ordinazione e rifiniti a mano. Premi il pulsante e scrivimi su WhatsApp: il messaggio è già pronto.</p>
+      </div>
+      <div class="filtri" role="group" aria-label="Filtra i prodotti" id="filtri"></div>
+      <!-- I PRODOTTI SONO NELL'ELENCO "PRODOTTI" IN FONDO ALLA PAGINA -->
+      <div class="griglia" id="griglia"></div>
+    </div>
+  </section>
+
+  <!-- NATALE -->
+  <section class="sez" id="natale" style="padding-top:0">
+    <div class="wrap storia">
+      <div class="foto"><img src="img/v-pallina-francesco.jpg" srcset="img/v-pallina-francesco-600.jpg 600w, img/v-pallina-francesco.jpg 1200w" sizes="(max-width:860px) 90vw, 50vw" alt="Pallina rossa con il nome Francesco e la scritta Natale 2026 appesa all'albero" loading="lazy" width="1200" height="1500"></div>
+      <div>
+        <span class="occhiello">Sotto l'albero</span>
+        <h2>Un nome <em>per ogni ramo</em></h2>
+        <p>Una pallina per ognuno, con il suo nome e l'anno. Si sceglie il colore, si appende con il nastro, e ogni Natale torna fuori dalla scatola.</p>
+        <div class="mini">
+          <img src="img/v-pallina-giovanni-600.jpg" alt="Pallina arancione con il nome Giovanni" loading="lazy" width="600" height="750">
+          <img src="img/v-pallina-grazia-600.jpg" alt="Pallina rossa e bianca con il nome Grazia" loading="lazy" width="600" height="750">
+        </div>
+        <a class="btn btn-oro" href="#collezione" data-vai="natale">Vedi le idee di Natale
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SU MISURA -->
+  <section class="sez misura" id="su-misura">
+    <div class="wrap">
+      <div class="titolo">
+        <div><span class="occhiello">Su misura</span><h2>Il vostro nome, <em>il vostro disegno</em></h2></div>
+        <p>Casette, quadretti e palline si fanno su ordinazione: prima di stampare ti mando l'anteprima da approvare.</p>
+      </div>
+      <div class="trittico">
+        <figure><img src="img/v-caricatura-600.jpg" alt="Casetta portachiavi con la caricatura di una coppia" loading="lazy" width="600" height="750"></figure>
+        <figure><img src="img/v-nascita-600.jpg" alt="Quadretto nascita verde con il nome Sofia" loading="lazy" width="600" height="750"></figure>
+        <figure><img src="img/v-nostracasa-600.jpg" alt="Casetta La nostra casa con cuore rosso" loading="lazy" width="600" height="750"></figure>
+      </div>
+      <div class="passi">
+        <div class="passo"><h3>Scrivimi su WhatsApp</h3><p>Premi "Ordina su WhatsApp" sotto il pezzo che ti piace: il messaggio con il nome del prodotto è già scritto.</p></div>
+        <div class="passo"><h3>Mandami nomi e foto</h3><p>In chat mi dici nomi, date e colori. Per la caricatura basta una foto dal telefono.</p></div>
+        <div class="passo"><h3>Approvi e ricevi</h3><p>Ti mando l'anteprima, ci accordiamo su prezzo e spedizione, stampo il pezzo e lo rifinisco a mano.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHIUSURA -->
+  <section class="sez chiusura">
+    <div class="wrap">
+      <span class="occhiello">Fatto per durare</span>
+      <h2>Un regalo che <em>non trovi</em> in nessun negozio</h2>
+      <div class="azioni">
+        <a class="btn btn-oro" href="#collezione">Scegli il tuo regalo
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-wa" data-wa="Ciao! Ho visto il sito A caccia di errori 3D e vorrei qualche informazione." href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Scrivimi su WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 A caccia di errori 3D · Oggetti stampati in 3D e rifiniti a mano</span>
+    <span>Ordini su <a href="#" data-wa="Ciao! Vorrei qualche informazione." target="_blank" rel="noopener">WhatsApp</a> o su <a href="https://www.ebay.it/itm/407286853355" rel="noopener">eBay</a> · <a href="https://acacciadierrori.it">acacciadierrori.it</a></span>
+  </div>
+</footer>
+
+<a class="wa-fisso" href="#" data-wa="Ciao! Ho visto il sito A caccia di errori 3D e vorrei qualche informazione." target="_blank" rel="noopener" aria-label="Scrivimi su WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+
+<script>
+/* ===== ELENCO PRODOTTI: per aggiungere o cambiare un prodotto basta modificare qui =====
+   nome, testo, foto (nomi in img/, la seconda appare passando sopra), gruppo, etichetta, ebay (link dell'annuncio) */
+/* NUMERO WHATSAPP: con il prefisso 39 davanti, solo cifre (es. "393331234567"). Vuoto = WhatsApp chiede a chi scrivere */
+const WHATSAPP = "";
+const wa = testo => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(testo)}`;
+const WA_ICONA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
+/* EBAY: se un prodotto e' su eBay, metti il link del suo annuncio in ebay:"..."; se e' vuoto c'e' solo "Ordina su WhatsApp" */
+const EBAY_PROVVISORIO = "";
+const GRUPPI = {tutti:"Tutti", natale:"Natale", personalizzati:"Personalizzati", casa:"Casa e auto"};
+const PRODOTTI = [
+  {nome:"Sfera di Natale con trenino", testo:"Un paesaggio d’inverno dentro una sfera: il trenino sul ponte, gli abeti, la neve. Con una lucina all’interno si accende di luce calda.", foto:["sfera-luce","sfera","sfera-alto"], gruppo:"natale", etichetta:"Natale", ebay:EBAY_PROVVISORIO},
+  {nome:"Pallina con il nome", testo:"Il nome che vuoi e l’anno, con il nastro per appenderla. Rossa, bianca, arancione: il colore lo scegli tu.", foto:["pallina-nome","pallina-francesco","pallina-giovanni","pallina-grazia"], gruppo:"natale", etichetta:"Personalizzabile", ebay:EBAY_PROVVISORIO},
+  {nome:"Natività con ali d’angelo", testo:"La Sacra Famiglia raccolta tra due grandi ali, piena di dettagli. Per il presepe, il mobile o sotto l’albero.", foto:["nativita","nativita-2","nativita-alto"], gruppo:"natale", etichetta:"Natale", ebay:EBAY_PROVVISORIO},
+  {nome:"Pallina “Buon Natale”", testo:"Con l’anno e un disegno che racconta una passione, come la macchina da cucire per chi ama cucire.", foto:["pallina","pallina-stoffa"], gruppo:"natale", etichetta:"Personalizzabile", ebay:EBAY_PROVVISORIO},
+  {nome:"Casetta con caricatura", testo:"La vostra caricatura disegnata da una foto, dentro un cuore. Quattro ganci per le chiavi e i vostri nomi.", foto:["caricatura"], gruppo:"personalizzati", etichetta:"Personalizzabile", ebay:EBAY_PROVVISORIO},
+  {nome:"Casetta “La nostra casa”", testo:"Tetto a scaglie, finestre con i vostri passatempi, i nomi e l’anno in cui siete andati a vivere insieme.", foto:["nostracasa"], gruppo:"personalizzati", etichetta:"Personalizzabile", ebay:EBAY_PROVVISORIO},
+  {nome:"Quadretto nascita", testo:"Nome, data, ora, peso e lunghezza. 13 × 13 cm, da appendere o appoggiare sul suo piedino. Colori a scelta.", foto:["nascita","nascita-arancio"], gruppo:"personalizzati", etichetta:"Personalizzabile", ebay:EBAY_PROVVISORIO},
+  {nome:"Scritta Welcome", testo:"Scritta da parete con fiori, foglie e uccellini. Per l’ingresso di casa, sopra una porta o in salotto.", foto:["welcome","welcome-porta"], gruppo:"casa", etichetta:"Casa", ebay:EBAY_PROVVISORIO},
+  {nome:"Cartello WC", testo:"Il water e la scritta WC, da appoggiare sullo stipite sopra la porta del bagno. Nessun foro nel muro.", foto:["wc","wc-porta"], gruppo:"casa", etichetta:"Casa", ebay:EBAY_PROVVISORIO},
+  {nome:"Porta capsule a due colonne", testo:"Per capsule compatibili Nespresso®. Le carichi dall’alto e le prendi dal basso, una alla volta.", foto:["capsule","capsule-b"], gruppo:"casa", etichetta:"Cucina", ebay:EBAY_PROVVISORIO},
+  {nome:"Cartello EasyPark", testo:"Da lasciare sul cruscotto quando paghi la sosta con l’app.", foto:["easypark","easypark-auto"], gruppo:"casa", etichetta:"Auto", ebay:EBAY_PROVVISORIO},
+];
+const ALT = {"sfera-luce":"Sfera di Natale illuminata dall'interno","sfera":"Sfera di Natale bianca con trenino e abeti","pallina-francesco":"Pallina rossa con il nome Francesco sull'albero","pallina-giovanni":"Pallina arancione con il nome Giovanni sull'albero","nativita":"Natività bianca tra due ali d'angelo","nativita-2":"Natività con ali d'angelo vista di fronte","pallina":"Pallina bianca Buon Natale 2026 con macchina da cucire rossa","caricatura":"Casetta portachiavi con caricatura di coppia e nomi Giulia e Marco","nostracasa":"Casetta La nostra casa con nomi Luca e Sara","nascita":"Quadretto nascita verde con il nome Sofia","welcome":"Scritta Welcome nera con fiori e uccellini","wc":"Cartello WC nero con water","capsule":"Porta capsule bianco a due colonne","capsule-b":"Porta capsule visto di tre quarti","easypark":"Cartello EasyPark arancione e nero","pallina-nome":"Pallina arancione e bianca con il nome Giovanni","sfera-alto":"Sfera di Natale vista dall'alto","nativita-alto":"Natività vista dall'alto","pallina-grazia":"Pallina rossa e bianca con il nome Grazia","pallina-stoffa":"Pallina Buon Natale appoggiata su un tessuto","nascita-arancio":"Quadretto nascita arancione visto di lato sul suo piedino","welcome-porta":"Scritta Welcome appesa su una porta bianca","wc-porta":"Cartello WC appoggiato sopra la porta del bagno","easypark-auto":"Cartello EasyPark appoggiato su un piano"};
+const SX = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+const DX = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+const freccia = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
+document.getElementById("griglia").innerHTML = PRODOTTI.map(p => `
+  <article class="scheda" data-gruppo="${p.gruppo}" id="p${PRODOTTI.indexOf(p)}">
+    <div class="foto"><span class="etichetta">${p.etichetta}</span>
+      <div class="binario" tabindex="-1">${p.foto.slice(0,1).map(f => `<img src="img/v-${f}-600.jpg" srcset="img/v-${f}-600.jpg 600w, img/v-${f}.jpg 1200w" sizes="(max-width:560px) 92vw, (max-width:1024px) 46vw, 31vw" alt="${ALT[f]||p.nome}" loading="lazy" width="600" height="750">`).join("")}</div>
+      ${false ? `<span class="conta">1 / ${p.foto.length}</span>
+      <button class="freccia prec" type="button" aria-label="Foto precedente di ${p.nome}" disabled>${SX}</button>
+      <button class="freccia succ" type="button" aria-label="Foto successiva di ${p.nome}">${DX}</button>
+      <div class="puntini">${p.foto.map((f,i) => `<button type="button" aria-label="Foto ${i+1} di ${p.foto.length}" aria-current="${i===0}"></button>`).join("")}</div>` : ""}
+    </div>
+    <div class="corpo"><h3>${p.nome}</h3><p>${p.testo}</p>
+      ${p.ebay ? `<div class="azioni-scheda"><a class="compra" href="${p.ebay}" target="_blank" rel="noopener">Compra su eBay ${freccia}</a>
+        <a class="compra wa" href="${wa(`Ciao! Vorrei informazioni su: ${p.nome}`)}" target="_blank" rel="noopener">${WA_ICONA} Chiedi</a></div>`
+      : `<a class="btn btn-wa" href="${wa(`Ciao! Ho visto sul sito "${p.nome}" e vorrei ordinarlo. Mi dai qualche informazione?`)}" target="_blank" rel="noopener">${WA_ICONA} Ordina su WhatsApp</a>`}</div>
+  </article>`).join("") + `
+  <article class="scheda idea" data-gruppo="tutti">
+    <span class="occhiello">Su ordinazione</span>
+    <h3>Hai un’idea? <em>La disegno io</em></h3>
+    <p>Un nome, una passione, un oggetto che non trovi: lo disegno, ti mando l’anteprima e lo stampo.</p>
+    <a class="btn btn-linea" href="#su-misura">Come funziona</a>
+  </article>`;
+/* FOTO GRANDE IN ALTO: scorre da sola tra tutte le foto dei prodotti */
+(() => {
+  const SL = PRODOTTI.map((p, i) => ({f: p.foto[0], nome: p.nome, i}));   // una foto, la piu' bella, per ogni prodotto
+  const palco = document.getElementById("palco"), nome = document.getElementById("h-nome"), conta = document.getElementById("h-conta"), tempo = document.getElementById("h-tempo");
+  const fermo = matchMedia("(prefers-reduced-motion: reduce)").matches, DURATA = 4500;
+  const imgs = SL.map((s, k) => {
+    if (k === 0) return palco.firstElementChild;
+    const im = new Image(); im.alt = ALT[s.f] || s.nome; im.width = 1200; im.height = 1500; im.decoding = "async";
+    im.dataset.src = `img/v-${s.f}-600.jpg`; im.dataset.srcset = `img/v-${s.f}-600.jpg 600w, img/v-${s.f}.jpg 1200w`;
+    im.sizes = "(max-width:860px) 80vw, 46vw"; palco.appendChild(im); return im;
+  });
+  const carica = k => { const im = imgs[k]; if (im && im.dataset.src) { im.srcset = im.dataset.srcset; im.src = im.dataset.src; delete im.dataset.src; } };
+  let ora = 0, timer = null, pausa = false;
+  function mostra(k) {
+    ora = (k + SL.length) % SL.length; carica(ora); carica((ora + 1) % SL.length);
+    imgs.forEach((im, j) => { im.classList.toggle("attiva", j === ora); im.setAttribute("aria-hidden", j !== ora); });
+    nome.textContent = SL[ora].nome; nome.href = "#p" + SL[ora].i; conta.textContent = `${ora + 1} / ${SL.length}`;
+    tempo.classList.remove("va"); void tempo.offsetWidth; if (!fermo && !pausa) tempo.classList.add("va");
+    clearTimeout(timer); if (!fermo && !pausa) timer = setTimeout(() => mostra(ora + 1), DURATA);
+  }
+  document.getElementById("h-prec").onclick = () => mostra(ora - 1);
+  document.getElementById("h-succ").onclick = () => mostra(ora + 1);
+  const box = palco.parentElement;
+  box.addEventListener("mouseenter", () => { pausa = true; clearTimeout(timer); tempo.classList.remove("va"); });
+  box.addEventListener("mouseleave", () => { pausa = false; mostra(ora); });
+  let x0 = null;   // col dito sul telefono
+  palco.addEventListener("touchstart", e => x0 = e.touches[0].clientX, {passive: true});
+  palco.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) mostra(ora + (dx < 0 ? 1 : -1)); x0 = null; });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(timer); else mostra(ora); });
+  mostra(0);
+})();
+/* sfoglia-foto */
+document.querySelectorAll(".scheda .foto").forEach(box => {
+  const b = box.querySelector(".binario"), n = b.children.length; if (n < 2) return;
+  const pr = box.querySelector(".prec"), su = box.querySelector(".succ"), pt = box.querySelectorAll(".puntini button"), ct = box.querySelector(".conta");
+  const vai = i => b.scrollTo({left: i * b.clientWidth, behavior: "smooth"});
+  const ora = () => Math.round(b.scrollLeft / b.clientWidth);
+  pr.onclick = () => vai(ora() - 1); su.onclick = () => vai(ora() + 1);
+  pt.forEach((d, i) => d.onclick = () => vai(i));
+  b.addEventListener("scroll", () => { const i = ora();
+    pt.forEach((d, k) => d.setAttribute("aria-current", k === i)); ct.textContent = `${i + 1} / ${n}`;
+    pr.disabled = i === 0; su.disabled = i === n - 1; }, {passive: true});
+});
+document.querySelectorAll("[data-wa]").forEach(a => a.href = wa(a.dataset.wa));
+/* filtri con il numero di prodotti */
+document.getElementById("filtri").innerHTML = Object.entries(GRUPPI).map(([g,t]) =>
+  `<button type="button" aria-pressed="${g==="tutti"}" data-filtro="${g}">${t}<sup>${g==="tutti"?PRODOTTI.length:PRODOTTI.filter(p=>p.gruppo===g).length}</sup></button>`).join("");
+const bottoni = document.querySelectorAll(".filtri button");
+function filtra(g){
+  bottoni.forEach(b => b.setAttribute("aria-pressed", b.dataset.filtro === g));
+  document.querySelectorAll(".scheda").forEach(s => s.hidden = g !== "tutti" && s.dataset.gruppo !== g && s.dataset.gruppo !== "tutti");
+}
+bottoni.forEach(b => b.addEventListener("click", () => filtra(b.dataset.filtro)));
+document.querySelectorAll("[data-vai]").forEach(a => a.addEventListener("click", () => filtra(a.dataset.vai)));
+/* testata scura quando si scende */
+const t = document.getElementById("testata");
+const su = () => t.classList.toggle("giu", scrollY > 20); su();
+addEventListener("scroll", su, {passive:true});
+</script>
+</body>
+</html>
